@@ -1,0 +1,1256 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeliztli | Edición Editorial — Cuidado Personal Consciente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons (6.4.0 Gratuito) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter + Fraunces (Editorial Display) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#141915',
+                        forest: '#1E2720',
+                        sand: '#F5EFE6',
+                        sandDark: '#E8DEC8',
+                        terracotta: '#C86D4B',
+                        terracottaDark: '#A85537',
+                        moss: '#7B9669',
+                        mossLight: '#A8C297',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animación continua para la marquesina de valores */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        /* Ocultar barra de scroll en contenedores horizontales móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-sand text-obsidian antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- BARRA DE NAVEGACIÓN FLOTANTE TIPO PÍLDORA  -->
+    <!-- ========================================== -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4">
+        <nav class="max-w-6xl mx-auto bg-obsidian/90 backdrop-blur-md text-sand rounded-full px-4 sm:px-6 py-3 shadow-2xl border border-white/10 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full bg-terracotta flex items-center justify-center text-white group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-seedling text-sm"></i>
+                </div>
+                <span class="font-display text-xl font-semibold tracking-tight">Yeliztli</span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-sand/80">
+                <a href="#problema" class="hover:text-terracotta transition-colors">01. Origen</a>
+                <a href="#ods" class="hover:text-terracotta transition-colors">02. ODS</a>
+                <a href="#catalogo" class="hover:text-terracotta transition-colors">03. Botánica</a>
+                <a href="#canvas" class="hover:text-terracotta transition-colors">04. Plan de Negocio</a>
+                <a href="#equipo" class="hover:text-terracotta transition-colors">05. Equipo</a>
+            </div>
+
+            <!-- Acciones: Carrito + Menú Móvil -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="open-cart-btn" class="relative bg-sand text-obsidian hover:bg-terracotta hover:text-white transition-colors px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2" aria-label="Abrir bolsa de compras">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="hidden sm:inline">Bolsa</span>
+                    <span id="cart-badge" class="bg-terracotta text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <button id="mobile-toggle" class="lg:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sand transition-colors" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-drawer" class="hidden lg:hidden max-w-6xl mx-auto mt-2 bg-obsidian text-sand rounded-3xl p-5 shadow-2xl border border-white/10">
+            <div class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#problema" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">01. Problema y Origen</a>
+                <a href="#ods" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">02. Impacto ODS</a>
+                <a href="#catalogo" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">03. Línea Botánica</a>
+                <a href="#canvas" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">04. Plan de Negocio (Canvas)</a>
+                <a href="#equipo" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 transition-colors">05. El Equipo</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HERO ASIMÉTRICO OSCURO + BENTO PREVIEW     -->
+    <!-- ========================================== -->
+    <section id="inicio" class="bg-obsidian text-sand pt-28 pb-16 lg:pt-36 lg:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Resplandores ambientales -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-moss/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-terracotta/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                <!-- Columna Izquierda: Tipografía Editorial -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs uppercase tracking-widest text-mossLight font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                        Empresa Mexicana de Cosmética Consciente
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] tracking-tight">
+                        Higiene natural que <span class="italic text-terracotta">devuelve vida</span> a la tierra y a su gente.
+                    </h1>
+
+                    <p class="text-sand/75 text-base sm:text-lg max-w-xl leading-relaxed">
+                        ¿Es posible cuidar nuestra higiene personal sin descuidar el planeta ni a las personas que lo habitan? Yeliztli transforma tu rutina diaria en un acto de regeneración ambiental y justicia social.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#catalogo" class="bg-terracotta hover:bg-terracottaDark text-white px-7 py-3.5 rounded-full font-semibold transition-all shadow-lg hover:shadow-terracotta/30 flex items-center gap-2">
+                            Explorar Catálogo
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#canvas" class="bg-white/10 hover:bg-white/20 text-sand border border-white/15 px-7 py-3.5 rounded-full font-medium transition-all">
+                            Ver Plan de Negocio
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Bento Grid de Datos Clave -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <!-- Tarjeta 1: Imagen Editorial -->
+                    <div class="col-span-2 relative h-56 sm:h-64 rounded-3xl overflow-hidden border border-white/10 group">
+                        <img src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x500/1E2720/F5EFE6?text=Yeliztli+Botanica+Natural'"
+                             alt="Jabones botánicos naturales Yeliztli"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-mossLight font-semibold">Producto Insignia</p>
+                                <p class="font-display text-xl text-white">Línea Botánica Kraft</p>
+                            </div>
+                            <span class="bg-white/20 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full">0% Plástico</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Impacto 10% -->
+                    <div class="bg-terracotta text-white p-5 sm:p-6 rounded-3xl flex flex-col justify-between">
+                        <i class="fa-solid fa-hand-holding-heart text-2xl opacity-80"></i>
+                        <div class="mt-4">
+                            <p class="font-display text-4xl font-bold">10%</p>
+                            <p class="text-xs sm:text-sm text-white/90 mt-1 leading-snug">De todos los ingresos destinados a comunidades indígenas vulnerables.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: 100% Natural -->
+                    <div class="bg-forest border border-white/10 p-5 sm:p-6 rounded-3xl flex flex-col justify-between">
+                        <i class="fa-solid fa-leaf text-2xl text-mossLight"></i>
+                        <div class="mt-4">
+                            <p class="font-display text-4xl font-bold text-sand">100%</p>
+                            <p class="text-xs sm:text-sm text-sand/75 mt-1 leading-snug">Ingredientes vegetales, aceites puros y empaques biodegradables.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MARQUESINA DE PROPÓSITO (Íconos gratuitos) -->
+    <!-- ========================================== -->
+    <div class="bg-terracotta text-white py-3.5 overflow-hidden border-y border-obsidian/10">
+        <div class="animate-marquee gap-10 text-sm font-semibold uppercase tracking-widest">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-spa"></i> 100% Origen Ecológico</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-earth-americas"></i> Empaques Kraft Biodegradables</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-heart"></i> 10% Apoyo a Comunidades Indígenas</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-leaf"></i> Libre de Químicos Agresivos</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-spa"></i> 100% Origen Ecológico</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-earth-americas"></i> Empaques Kraft Biodegradables</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-heart"></i> 10% Apoyo a Comunidades Indígenas</span>
+            <span class="flex items-center gap-3"><i class="fa-solid fa-leaf"></i> Libre de Químicos Agresivos</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 01. EL PROBLEMA Y NUESTRA SOLUCIÓN         -->
+    <!-- ========================================== -->
+    <section id="problema" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+                <span class="text-terracotta font-bold text-sm tracking-widest uppercase">01 / Historia de Origen</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-semibold mt-2 text-obsidian">Dos crisis conectadas.<br/>Una sola respuesta.</h2>
+            </div>
+            <p class="text-obsidian/70 max-w-md text-sm sm:text-base leading-relaxed">
+                Yeliztli nace al demostrar que una empresa puede ser financieramente rentable mientras repara dos problemáticas urgentes en México.
+            </p>
+        </div>
+
+        <!-- Comparativa Editorial -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Problema 1 -->
+            <div class="bg-white rounded-3xl p-8 border border-obsidian/5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-bottle-water"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-red-700">Problema Ambiental</span>
+                    <h3 class="font-display text-2xl font-semibold mt-1 mb-3">Residuos que duran siglos</h3>
+                    <p class="text-sm text-obsidian/75 leading-relaxed">
+                        El consumo cotidiano de artículos de aseo personal genera toneladas de envases plásticos y envolturas desechables que permanecen durante cientos de años contaminando suelos y agua.
+                    </p>
+                </div>
+                <div class="mt-8 pt-4 border-t border-obsidian/10 text-xs font-semibold text-obsidian/50">
+                    Impacto: Contaminación persistente
+                </div>
+            </div>
+
+            <!-- Problema 2 -->
+            <div class="bg-white rounded-3xl p-8 border border-obsidian/5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Problema Social</span>
+                    <h3 class="font-display text-2xl font-semibold mt-1 mb-3">Brecha en comunidades indígenas</h3>
+                    <p class="text-sm text-obsidian/75 leading-relaxed">
+                        Existen comunidades indígenas en situación vulnerable que, pese a resguardar conocimientos ancestrales y una relación profunda con la naturaleza, enfrentan fuertes barreras económicas y sociales.
+                    </p>
+                </div>
+                <div class="mt-8 pt-4 border-t border-obsidian/10 text-xs font-semibold text-obsidian/50">
+                    Impacto: Desigualdad histórica
+                </div>
+            </div>
+
+            <!-- Solución Yeliztli -->
+            <div class="bg-obsidian text-sand rounded-3xl p-8 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-36 h-36 bg-terracotta/30 rounded-full blur-2xl"></div>
+                <div class="relative z-10">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-mossLight">La Solución Yeliztli</span>
+                    <h3 class="font-display text-2xl font-semibold mt-1 mb-3">Bienestar Integral</h3>
+                    <p class="text-sm text-sand/80 leading-relaxed">
+                        Formulaciones 100% naturales en empaques biodegradables kraft, acompañadas de un compromiso innegociable: <strong>destinar el 10% de nuestros ingresos</strong> a impulsar oportunidades que respeten la identidad y cultura de comunidades indígenas.
+                    </p>
+                </div>
+                <blockquote class="relative z-10 mt-8 pt-4 border-t border-white/15 font-display italic text-sm text-mossLight">
+                    "La verdadera limpieza significa dejar un mundo más limpio y justo para quienes vienen después."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 02. OBJETIVOS DE DESARROLLO SOSTENIBLE     -->
+    <!-- ========================================== -->
+    <section id="ods" class="py-20 bg-sandDark/60 border-y border-obsidian/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-terracotta font-bold text-sm tracking-widest uppercase">02 / Agenda 2030 ONU</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-semibold mt-2 text-obsidian">Objetivos de Desarrollo Sostenible</h2>
+                <p class="text-obsidian/70 mt-3 text-sm sm:text-base">
+                    Cada barra de jabón y cada botella de shampoo está diseñada para contribuir de forma medible a 4 ODS prioritarios.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- ODS 1 -->
+                <div class="bg-white rounded-3xl p-6 border-t-8 border-[#E5243B] shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display text-4xl font-bold text-[#E5243B]">01</span>
+                        <i class="fa-solid fa-hands-holding-child text-2xl text-[#E5243B]/80"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-obsidian mb-2">Fin de la Pobreza</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">
+                        Canalizamos el 10% de nuestros ingresos hacia proyectos que mejoran las condiciones de vida y autonomía en comunidades indígenas vulnerables.
+                    </p>
+                </div>
+
+                <!-- ODS 8 -->
+                <div class="bg-white rounded-3xl p-6 border-t-8 border-[#A21942] shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display text-4xl font-bold text-[#A21942]">08</span>
+                        <i class="fa-solid fa-briefcase text-2xl text-[#A21942]/80"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-obsidian mb-2">Trabajo Decente</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">
+                        Fomentamos comercio justo con proveedores de materia prima, salarios dignos en la estructura de costos y alianzas con emprendedores locales.
+                    </p>
+                </div>
+
+                <!-- ODS 12 -->
+                <div class="bg-white rounded-3xl p-6 border-t-8 border-[#BF8B2E] shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display text-4xl font-bold text-[#BF8B2E]">12</span>
+                        <i class="fa-solid fa-recycle text-2xl text-[#BF8B2E]/80"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-obsidian mb-2">Consumo Responsable</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">
+                        Sustituimos envases contaminantes por papel kraft y empaques biodegradables, impulsando hábitos de compra conscientes y con mínimos residuos.
+                    </p>
+                </div>
+
+                <!-- ODS 15 -->
+                <div class="bg-white rounded-3xl p-6 border-t-8 border-[#56C02B] shadow-sm hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display text-4xl font-bold text-[#56C02B]">15</span>
+                        <i class="fa-solid fa-tree text-2xl text-[#56C02B]/80"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-obsidian mb-2">Vida de Ecosistemas</h3>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">
+                        Empleamos ingredientes 100% vegetales (romero, caléndula, avena, café, aceites naturales) que no intoxican el agua ni degradan la biodiversidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 03. LÍNEA BOTÁNICA INTERACTIVA             -->
+    <!-- ========================================== -->
+    <section id="catalogo" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-terracotta font-bold text-sm tracking-widest uppercase">03 / Catálogo Botánico</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-semibold mt-2 text-obsidian">Fórmulas puras, empaque kraft.</h2>
+            </div>
+
+            <!-- Filtros de Categoría -->
+            <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-obsidian/10 w-fit">
+                <button class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold bg-obsidian text-sand transition-all" data-filter="all">Todos (5)</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-semibold text-obsidian/70 hover:text-obsidian transition-all" data-filter="jabon">Jabones Sólidos</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-semibold text-obsidian/70 hover:text-obsidian transition-all" data-filter="shampoo">Capilar</button>
+            </div>
+        </div>
+
+        <!-- Cuadrícula de Productos (Renderizada con JS) -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Los productos se inyectan dinámicamente vía JavaScript -->
+        </div>
+
+        <!-- Tabla Editorial de Presentaciones y Costos Estimados -->
+        <div class="mt-14 bg-white rounded-3xl p-6 sm:p-8 border border-obsidian/10 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="font-display text-2xl font-semibold text-obsidian">Guía de Presentaciones y Costos Estimados</h3>
+                    <p class="text-sm text-obsidian/65 mt-1">Proyección inicial sujeta a análisis de materia prima, envases y salarios (margen objetivo: 30% a 70%).</p>
+                </div>
+                <span class="inline-flex items-center gap-2 bg-sand px-4 py-2 rounded-full text-xs font-semibold text-obsidian w-fit">
+                    <i class="fa-solid fa-calculator text-terracotta"></i> Precios en MXN
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-sand/70 rounded-2xl p-4 border border-obsidian/5">
+                    <p class="text-xs uppercase font-bold text-terracotta">Jabón Mini</p>
+                    <p class="font-display text-2xl font-bold mt-1">$25 – $30</p>
+                    <p class="text-xs text-obsidian/60 mt-1">Presentación 50 g</p>
+                </div>
+                <div class="bg-sand/70 rounded-2xl p-4 border border-obsidian/5">
+                    <p class="text-xs uppercase font-bold text-terracotta">Jabón Estándar</p>
+                    <p class="font-display text-2xl font-bold mt-1">$45 – $60</p>
+                    <p class="text-xs text-obsidian/60 mt-1">Presentación 100 g</p>
+                </div>
+                <div class="bg-sand/70 rounded-2xl p-4 border border-obsidian/5">
+                    <p class="text-xs uppercase font-bold text-terracotta">Jabón Grande</p>
+                    <p class="font-display text-2xl font-bold mt-1">$65 – $80</p>
+                    <p class="text-xs text-obsidian/60 mt-1">Presentación 150 g</p>
+                </div>
+                <div class="bg-obsidian text-sand rounded-2xl p-4">
+                    <p class="text-xs uppercase font-bold text-mossLight">Shampoo Romero</p>
+                    <p class="font-display text-2xl font-bold mt-1">$80 – $110</p>
+                    <p class="text-xs text-sand/70 mt-1">Botella 250 ml con dispensador</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 04. PLAN DE NEGOCIO: CANVAS DE 9 BLOQUES   -->
+    <!-- ========================================== -->
+    <section id="canvas" class="py-20 lg:py-28 bg-obsidian text-sand px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-terracotta font-bold text-sm tracking-widest uppercase">04 / Arquitectura Empresarial</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-semibold mt-2">Business Model Canvas</h2>
+                </div>
+                <p class="text-sand/70 max-w-md text-sm sm:text-base">
+                    Toca cualquier bloque del lienzo para explorar a profundidad la estrategia operativa, comercial y financiera de Yeliztli.
+                </p>
+            </div>
+
+            <!-- Visor de Detalle Activo (Spotlight) -->
+            <div id="canvas-spotlight" class="bg-forest border border-moss/40 rounded-3xl p-6 sm:p-8 mb-8 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <div id="spot-icon" class="w-11 h-11 rounded-2xl bg-terracotta text-white flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div>
+                            <span id="spot-category" class="text-xs uppercase tracking-widest text-mossLight font-bold">Bloque Central</span>
+                            <h3 id="spot-title" class="font-display text-2xl font-semibold text-white">Propuesta de Valor</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full text-sand/80 w-fit">Haz clic en los 9 bloques abajo</span>
+                </div>
+                <ul id="spot-list" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-sand/85">
+                    <!-- Se llena dinámicamente -->
+                </ul>
+            </div>
+
+            <!-- Rejilla Visual del Lienzo de 9 Bloques -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+                <!-- 1. Socios Clave -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all lg:row-span-2 flex flex-col justify-between" data-key="socios">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-mossLight uppercase">01</span>
+                            <i class="fa-solid fa-handshake text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold mb-2">Socios Clave</h4>
+                        <p class="text-xs text-sand/65 leading-relaxed">Inversionistas, marketing, proveedores de materia prima, distribuidores y alianzas con emprendedores.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-4 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 2. Actividades Clave -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all flex flex-col justify-between" data-key="actividades">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-mossLight uppercase">02</span>
+                            <i class="fa-solid fa-gears text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold mb-1.5">Actividades Clave</h4>
+                        <p class="text-xs text-sand/65">Venta de jabones, diseño personalizado en tendencia, distribución en redes y ventas directas.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-3 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 4. Propuesta de Valor (Centro) -->
+                <button type="button" class="canvas-card text-left bg-terracotta/20 hover:bg-terracotta/30 border-2 border-terracotta rounded-3xl p-5 transition-all lg:row-span-2 flex flex-col justify-between" data-key="propuesta">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-terracotta uppercase">04</span>
+                            <i class="fa-solid fa-gem text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-xl font-semibold mb-2 text-white">Propuesta de Valor</h4>
+                        <p class="text-xs text-sand/85 leading-relaxed">Productos de higiene personal 100% naturales para el cuidado de la piel, compra rápida en línea y 10% de impacto social indígena.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-white font-semibold mt-4 inline-block">Seleccionado ✓</span>
+                </button>
+
+                <!-- 5. Relación con Clientes -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all flex flex-col justify-between" data-key="relacion">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-mossLight uppercase">05</span>
+                            <i class="fa-solid fa-comments text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold mb-1.5">Relación Clientes</h4>
+                        <p class="text-xs text-sand/65">Precios accesibles, ofertas, atención directa al cliente y escucha activa de propuestas.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-3 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 7. Segmento de Clientes -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all lg:row-span-2 flex flex-col justify-between" data-key="segmento">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-mossLight uppercase">07</span>
+                            <i class="fa-solid fa-users text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold mb-2">Segmento de Clientes</h4>
+                        <p class="text-xs text-sand/65 leading-relaxed">Personas de 15 a 50 años con interés en el cuidado de su piel, higiene natural y consumo responsable.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-4 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 3. Recursos Clave -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all flex flex-col justify-between" data-key="recursos">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-mossLight uppercase">03</span>
+                            <i class="fa-solid fa-layer-group text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold mb-1.5">Recursos Clave</h4>
+                        <p class="text-xs text-sand/65">Página web, campañas de publicidad, catálogos de temporada y atención en redes sociales.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-3 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 6. Canales -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all flex flex-col justify-between" data-key="canales">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-mossLight uppercase">06</span>
+                            <i class="fa-solid fa-bullhorn text-terracotta"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold mb-1.5">Canales</h4>
+                        <p class="text-xs text-sand/65">Principal: Redes sociales y web. Futuro: Tiendas físicas y catálogos digitales.</p>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-3 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 8. Estructura de Costos (Fila inferior izquierda) -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all sm:col-span-1 lg:col-span-2 flex flex-col justify-between" data-key="costos">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-red-400 uppercase">08 / Egresos</span>
+                            <h4 class="font-display text-xl font-semibold mt-1 mb-1">Estructura de Costos</h4>
+                            <p class="text-xs text-sand/65">Costos fijos (salarios, web, marketing) y variables (materia prima, envases kraft, logística) más el 10% de impacto social.</p>
+                        </div>
+                        <i class="fa-solid fa-file-invoice-dollar text-2xl text-red-400"></i>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-4 inline-block">Ver detalle →</span>
+                </button>
+
+                <!-- 9. Fuentes de Ingresos (Fila inferior derecha) -->
+                <button type="button" class="canvas-card text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-5 transition-all sm:col-span-1 lg:col-span-3 flex flex-col justify-between" data-key="ingresos">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-mossLight uppercase">09 / Rentabilidad (Margen 30% - 70%)</span>
+                            <h4 class="font-display text-xl font-semibold mt-1 mb-1">Fuentes de Ingresos</h4>
+                            <p class="text-xs text-sand/65">Venta en línea a través de e-commerce y redes sociales, distribución local (próximamente) y demostraciones presenciales de producto.</p>
+                        </div>
+                        <i class="fa-solid fa-chart-line text-2xl text-mossLight"></i>
+                    </div>
+                    <span class="canvas-status text-[11px] text-terracotta font-semibold mt-4 inline-block">Ver detalle →</span>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 05. EQUIPO FUNDADOR                        -->
+    <!-- ========================================== -->
+    <section id="equipo" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-terracotta font-bold text-sm tracking-widest uppercase">05 / Talento y Propósito</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold mt-2 text-obsidian">Las personas detrás de Yeliztli</h2>
+            <p class="text-obsidian/70 mt-3 text-sm sm:text-base">
+                Un equipo multidisciplinario comprometido con la calidad botánica, la viabilidad económica y la transparencia social.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Integrante 1: Néstor Luna -->
+            <div class="bg-white rounded-3xl p-7 border border-obsidian/10 shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian text-sand flex items-center justify-center font-display text-2xl font-bold">
+                            NL
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-obsidian">Néstor Luna</h3>
+                            <span class="inline-block text-xs font-semibold bg-terracotta/15 text-terracottaDark px-3 py-1 rounded-full mt-1">Fundador & Estrategia</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-obsidian/75 leading-relaxed">
+                        Líder del proyecto y arquitecto del modelo de negocio. Impulsa la visión de integrar cosmética natural con rentabilidad sostenible y apoyo directo a comunidades.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-obsidian/10 flex items-center justify-between text-xs text-obsidian/50">
+                    <span>Business Model & Dirección</span>
+                    <i class="fa-solid fa-compass text-terracotta"></i>
+                </div>
+            </div>
+
+            <!-- Integrante 2: Dirección de Producción -->
+            <div class="bg-white rounded-3xl p-7 border border-obsidian/10 shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-moss/20 text-obsidian flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-obsidian">Dirección de Producción</h3>
+                            <span class="inline-block text-xs font-semibold bg-moss/20 text-forest px-3 py-1 rounded-full mt-1">Formulación Botánica</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-obsidian/75 leading-relaxed">
+                        Responsable del control de calidad, fundición controlada de bases vegetales, integración de extractos puros y diseño de empaques biodegradables kraft.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-obsidian/10 flex items-center justify-between text-xs text-obsidian/50">
+                    <span>I+D & Manufactura Ecológica</span>
+                    <i class="fa-solid fa-leaf text-moss"></i>
+                </div>
+            </div>
+
+            <!-- Integrante 3: Enlace Comunitario -->
+            <div class="bg-white rounded-3xl p-7 border border-obsidian/10 shadow-sm hover:shadow-xl transition-shadow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-terracotta/20 text-terracottaDark flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-obsidian">Enlace Comunitario</h3>
+                            <span class="inline-block text-xs font-semibold bg-amber-100 text-amber-900 px-3 py-1 rounded-full mt-1">Impacto Social & ODS</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-obsidian/75 leading-relaxed">
+                        Gestiona la transparencia y canalización del 10% de los ingresos hacia comunidades indígenas vulnerables, fortaleciendo alianzas respetuosas con su cultura.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-obsidian/10 flex items-center justify-between text-xs text-obsidian/50">
+                    <span>Alianzas & Responsabilidad Social</span>
+                    <i class="fa-solid fa-earth-americas text-terracotta"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER EDITORIAL                           -->
+    <!-- ========================================== -->
+    <footer class="bg-obsidian text-sand pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-terracotta flex items-center justify-center text-white">
+                            <i class="fa-solid fa-seedling text-sm"></i>
+                        </div>
+                        <span class="font-display text-2xl font-semibold">Yeliztli</span>
+                    </div>
+                    <p class="text-sm text-sand/70 max-w-sm leading-relaxed">
+                        Productos de aseo personal 100% naturales y biodegradables hechos en México. Cuidamos tu piel, el medio ambiente y el futuro de nuestras comunidades.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5 text-sm">
+                    <p class="text-xs font-bold uppercase tracking-widest text-mossLight mb-3">Navegación</p>
+                    <a href="#problema" class="block text-sand/75 hover:text-terracotta transition-colors">Historia de Origen</a>
+                    <a href="#ods" class="block text-sand/75 hover:text-terracotta transition-colors">Impacto ODS</a>
+                    <a href="#catalogo" class="block text-sand/75 hover:text-terracotta transition-colors">Línea Botánica</a>
+                    <a href="#canvas" class="block text-sand/75 hover:text-terracotta transition-colors">Plan de Negocios</a>
+                </div>
+
+                <div class="md:col-span-4 space-y-2.5 text-sm">
+                    <p class="text-xs font-bold uppercase tracking-widest text-mossLight mb-3">Contacto Directo</p>
+                    <p class="text-sand/75"><i class="fa-solid fa-envelope text-terracotta mr-2"></i> hola@yeliztli.mx</p>
+                    <p class="text-sand/75"><i class="fa-solid fa-location-dot text-terracotta mr-2"></i> México — Envíos y distribución</p>
+                    <div class="flex gap-3 pt-3">
+                        <a href="#inicio" class="w-10 h-10 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#inicio" class="w-10 h-10 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#inicio" class="w-10 h-10 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-sand/50">
+                <p>&copy; 2026 Yeliztli. Naturaleza, bienestar y responsabilidad social.</p>
+                <p>Edición Editorial v2.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE INGREDIENTES Y FABRICACIÓN        -->
+    <!-- ========================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-sand text-obsidian max-w-lg w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-obsidian/10 relative max-h-[90vh] overflow-y-auto">
+            <button id="close-modal-btn" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian/10 hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors" aria-label="Cerrar ficha técnica">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-tag" class="text-xs font-bold uppercase tracking-widest text-terracotta">Línea Botánica</span>
+            <h3 id="modal-title" class="font-display text-3xl font-bold mt-1">Nombre del Producto</h3>
+            <p id="modal-meta" class="text-sm text-obsidian/65 mt-1 mb-5">100g | Empaque Kraft</p>
+
+            <div class="space-y-5">
+                <div class="bg-white rounded-2xl p-4 border border-obsidian/5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-obsidian/60 mb-2">Ingredientes Principales</h4>
+                    <ul id="modal-ingredients" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-obsidian/85"></ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-obsidian/5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-obsidian/60 mb-2">Beneficios y Enfoque</h4>
+                    <p id="modal-benefits" class="text-sm text-obsidian/80 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs text-obsidian/50 block">Precio estimado</span>
+                    <span id="modal-price" class="font-display text-2xl font-bold text-obsidian">$55 MXN</span>
+                </div>
+                <button id="modal-add-btn" class="bg-terracotta hover:bg-terracottaDark text-white px-6 py-3 rounded-full font-semibold transition-colors">
+                    Agregar a mi bolsa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL DESLIZABLE DEL CARRITO + IMPACTO 10% -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-obsidian/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Bolsa de compras Yeliztli">
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-sand text-obsidian shadow-2xl flex flex-col justify-between p-6">
+            <!-- Header Carrito -->
+            <div class="flex items-center justify-between pb-4 border-b border-obsidian/10">
+                <div>
+                    <h3 class="font-display text-2xl font-bold">Tu Bolsa Yeliztli</h3>
+                    <p class="text-xs text-obsidian/60">Consumo consciente con impacto real</p>
+                </div>
+                <button id="close-cart-btn" class="w-10 h-10 rounded-full bg-obsidian/10 hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors" aria-label="Cerrar bolsa">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Artículos -->
+            <div id="cart-items" class="flex-1 overflow-y-auto py-4 space-y-3">
+                <!-- Se inyecta con JS -->
+            </div>
+
+            <!-- Resumen y Cálculo del 10% Social -->
+            <div class="pt-4 border-t border-obsidian/10 space-y-4">
+                <div class="bg-forest text-sand rounded-2xl p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-hand-holding-heart text-terracotta text-xl"></i>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-mossLight font-bold">Tu Impacto Social (10%)</p>
+                            <p class="text-xs text-sand/75">Apoyo a comunidades indígenas</p>
+                        </div>
+                    </div>
+                    <span id="cart-impact" class="font-display text-xl font-bold text-white">$0.00</span>
+                </div>
+
+                <div class="flex justify-between items-center text-lg font-bold">
+                    <span>Total Estimado</span>
+                    <span id="cart-total" class="font-display text-2xl">$0 MXN</span>
+                </div>
+
+                <button id="checkout-btn" class="w-full bg-terracotta hover:bg-terracottaDark text-white py-3.5 rounded-full font-semibold transition-all shadow-lg">
+                    Simular Pedido Consciente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST (Sin usar alert()) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-obsidian text-sand px-5 py-3 rounded-full shadow-2xl border border-white/15 text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-mossLight"></i>
+        <span id="toast-msg">Producto agregado</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT INTERACTIVA              -->
+    <!-- ========================================== -->
+    <script>
+        // 1. Catálogo de Productos de la Línea Botánica Yeliztli
+        const products = [
+            {
+                id: 'romero',
+                name: 'Jabón de Romero',
+                category: 'jabon',
+                badge: 'Producto Insignia',
+                presentation: '100g • Barra beige/verde olivo mate',
+                price: 55,
+                priceRange: '$45 - $60 MXN',
+                swatchBg: 'bg-[#D8DFCA]',
+                accentColor: 'text-[#4B633F]',
+                shortDesc: 'Limpieza profunda con aroma herbal y hojas visibles de romero. Frescura inmediata sin resecar.',
+                benefits: 'Aporta limpieza de la piel, aroma herbal y sensación fresca después del baño. La glicerina vegetal ayuda a mantener la piel suave y menos reseca. Fabricado mediante fundición controlada de base vegetal.',
+                ingredients: ['Base vegetal de jabón', 'Extracto de Rosmarinus officinalis', 'Aceite de oliva', 'Aceite de coco', 'Glicerina vegetal', 'Vitamina E', 'Romero seco triturado']
+            },
+            {
+                id: 'calendula',
+                name: 'Jabón de Caléndula',
+                category: 'jabon',
+                badge: 'Piel Delicada',
+                presentation: '100g • Barra amarillo crema con pétalos',
+                price: 55,
+                priceRange: '$45 - $60 MXN',
+                swatchBg: 'bg-[#F4DFB6]',
+                accentColor: 'text-[#A06219]',
+                shortDesc: 'Enfoque cosmético tradicional con pétalos secos de caléndula para el cuidado diario suave.',
+                benefits: 'La caléndula (Calendula officinalis) se utiliza tradicionalmente en cosmética natural para reconfortar y cuidar la piel con suavidad.',
+                ingredients: ['Base vegetal de jabón', 'Extracto de Calendula officinalis', 'Aceite de oliva', 'Aceite de coco', 'Glicerina vegetal', 'Vitamina E', 'Pétalos secos de caléndula']
+            },
+            {
+                id: 'avena',
+                name: 'Jabón de Avena y Miel',
+                category: 'jabon',
+                badge: 'Línea Familiar',
+                presentation: '100g • Barra crema gruesa + Kraft',
+                price: 52,
+                priceRange: '$45 - $60 MXN',
+                swatchBg: 'bg-[#EADBC8]',
+                accentColor: 'text-[#7C5B3E]',
+                shortDesc: 'Nuestra fórmula más suave y familiar. Textura cremosa natural con partículas finas de avena.',
+                benefits: 'Ofrece sensación cremosa, limpieza suave y gran suavidad en la piel. Presentación minimalista en tono beige claro con empaque kraft.',
+                ingredients: ['Base vegetal de jabón', 'Avena finamente molida', 'Extracto de avena', 'Miel natural', 'Aceite de oliva', 'Aceite de coco', 'Glicerina vegetal y Vitamina E']
+            },
+            {
+                id: 'cafe',
+                name: 'Jabón de Café',
+                category: 'jabon',
+                badge: 'Exfoliante Corporal',
+                presentation: '100g • Barra café oscuro con granos finos',
+                price: 58,
+                priceRange: '$45 - $60 MXN',
+                swatchBg: 'bg-[#5B4033]',
+                accentColor: 'text-[#F5EFE6]',
+                isDarkSwatch: true,
+                shortDesc: 'Exfoliación física corporal equilibrada con café molido muy fino para renovar la piel.',
+                benefits: 'Las partículas finas de café proporcionan una exfoliación física suave que limpia sin resultar áspera, combinada con aceites nutritivos.',
+                ingredients: ['Base vegetal de jabón', 'Café molido muy fino', 'Extracto de café', 'Aceite de coco', 'Aceite de oliva', 'Glicerina vegetal', 'Vitamina E']
+            },
+            {
+                id: 'shampoo',
+                name: 'Shampoo de Romero',
+                category: 'shampoo',
+                badge: 'Cuidado Capilar',
+                presentation: '250ml • Botella con dispensador',
+                price: 95,
+                priceRange: '$80 - $110 MXN',
+                swatchBg: 'bg-[#C9DEC3]',
+                accentColor: 'text-[#2E4C2D]',
+                shortDesc: 'Limpieza herbal del cabello y cuero cabelludo con fórmula ligera, glicerina y Vitamina E.',
+                benefits: 'Limpia eficazmente el cuero cabelludo dejando aroma herbal y frescura. Su pH regulado y agente acondicionador dejan el cabello agradable tras el lavado.',
+                ingredients: ['Agua purificada', 'Base limpiadora suave', 'Extracto de romero', 'Glicerina vegetal', 'Agente acondicionador', 'Vitamina E', 'Regulador de pH y conservante cosmético']
+            }
+        ];
+
+        // 2. Datos del Business Model Canvas (9 Bloques)
+        const canvasData = {
+            socios: {
+                category: 'Bloque 01 — Alianzas',
+                title: 'Socios Clave',
+                icon: 'fa-handshake',
+                items: [
+                    'Socios inversionistas para el capital inicial y escalamiento.',
+                    'Compañía o agencia especializada en marketing digital.',
+                    'Proveedores de materia prima natural y empaques biodegradables.',
+                    'Distribuidores logísticos para entregas locales y nacionales.',
+                    'Emprendedores afines para alianzas estratégicas y colaboración.',
+                    'Equipo de atención cercana en redes sociales.'
+                ]
+            },
+            actividades: {
+                category: 'Bloque 02 — Operación',
+                title: 'Actividades Clave',
+                icon: 'fa-gears',
+                items: [
+                    'Venta y comercialización de jabones para aseo y cuidado personal.',
+                    'Diseño personalizado de productos alineados a tendencias botánicas.',
+                    'Distribución mediante catálogo digital y redes sociales.',
+                    'Ejecución de ventas directas y demostraciones presenciales.'
+                ]
+            },
+            recursos: {
+                category: 'Bloque 03 — Infraestructura',
+                title: 'Recursos Clave',
+                icon: 'fa-layer-group',
+                items: [
+                    'Desarrollo, diseño y mantenimiento de la página web oficial.',
+                    'Campañas de publicidad segmentada en plataformas digitales.',
+                    'Actualización periódica del catálogo por temporada.',
+                    'Adaptación ágil al entorno y preferencias del consumidor.'
+                ]
+            },
+            propuesta: {
+                category: 'Bloque 04 — Núcleo',
+                title: 'Propuesta de Valor',
+                icon: 'fa-gem',
+                items: [
+                    'Venta de productos de higiene personal 100% naturales para el cuidado de tu piel.',
+                    'Posibilidad de compra rápida en línea o mediante distribución directa.',
+                    'Empaques kraft biodegradables que reducen drásticamente los residuos plásticos.',
+                    'Impacto social medible: 10% de ingresos destinados a comunidades indígenas vulnerables.'
+                ]
+            },
+            relacion: {
+                category: 'Bloque 05 — Fidelización',
+                title: 'Relación con Clientes',
+                icon: 'fa-comments',
+                items: [
+                    'Precios accesibles frente al mercado de cosmética ecológica tradicional.',
+                    'Ofertas y promociones periódicas para fomentar la recompra.',
+                    'Atención al cliente rápida y personalizada en canales digitales.',
+                    'Escucha activa e integración de propuestas de la comunidad.'
+                ]
+            },
+            canales: {
+                category: 'Bloque 06 — Distribución',
+                title: 'Canales',
+                icon: 'fa-bullhorn',
+                items: [
+                    'Canal principal: Redes sociales (Instagram, TikTok, Facebook) y Página Web.',
+                    'Expansión a futuro: Apertura de tiendas físicas y puntos de venta locales.',
+                    'Inclusión de catálogos interactivos en línea para distribución ágil.'
+                ]
+            },
+            segmento: {
+                category: 'Bloque 07 — Mercado',
+                title: 'Segmento de Clientes',
+                icon: 'fa-users',
+                items: [
+                    'Personas de 15 a 50 años interesadas en el cuidado saludable de su piel e higiene.',
+                    'Consumidores conscientes preocupados por reducir su huella de plástico.',
+                    'Compradores que valoran marcas mexicanas con impacto social comprobable.'
+                ]
+            },
+            costos: {
+                category: 'Bloque 08 — Finanzas',
+                title: 'Estructura de Costos',
+                icon: 'fa-file-invoice-dollar',
+                items: [
+                    'Costos variables: Materia prima botánica, aceites, envases biodegradables y envíos.',
+                    'Costos fijos: Salarios del equipo, desarrollo/hosting web y campañas publicitarias.',
+                    'Compromiso social integrado: Asignación del 10% de los ingresos a comunidades indígenas.',
+                    'Análisis financiero previo indispensable para fijar precios competitivos.'
+                ]
+            },
+            ingresos: {
+                category: 'Bloque 09 — Sostenibilidad',
+                title: 'Fuentes de Ingresos',
+                icon: 'fa-chart-line',
+                items: [
+                    'Venta en línea directa a través del sitio web y redes sociales.',
+                    'Distribución en local físico (próximamente) con demostraciones de producto.',
+                    'Margen de ganancia objetivo saludable entre 30% y 70% para garantizar crecimiento.'
+                ]
+            }
+        };
+
+        // Estado del carrito
+        let cart = [];
+
+        // Referencias DOM
+        const productsGrid = document.getElementById('products-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartImpactEl = document.getElementById('cart-impact');
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const productModal = document.getElementById('product-modal');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        // Notificación Toast elegante (sin alert)
+        let toastTimer;
+        function showToast(message) {
+            toastMsg.textContent = message;
+            toastEl.classList.remove('opacity-0', 'pointer-events-none');
+            toastEl.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add('opacity-0', 'pointer-events-none');
+                toastEl.classList.remove('opacity-100');
+            }, 2600);
+        }
+
+        // Renderizar tarjetas de productos según filtro
+        function renderProducts(filter = 'all') {
+            productsGrid.innerHTML = '';
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl border border-obsidian/10 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <!-- Cabecera visual minimalista del producto -->
+                        <div class="${prod.swatchBg} h-52 p-6 relative flex flex-col justify-between overflow-hidden">
+                            <div class="flex justify-between items-start relative z-10">
+                                <span class="bg-white/90 text-obsidian text-xs font-bold px-3 py-1 rounded-full shadow-sm">${prod.badge}</span>
+                                <button onclick="openProductModal('${prod.id}')" class="w-9 h-9 rounded-full ${prod.isDarkSwatch ? 'text-white bg-white/20 hover:bg-white hover:text-obsidian' : 'bg-obsidian/10 text-obsidian hover:bg-obsidian hover:text-white'} flex items-center justify-center transition-colors" title="Ver ficha técnica" aria-label="Ver ficha técnica de ${prod.name}">
+                                    <i class="fa-solid fa-eye text-xs"></i>
+                                </button>
+                            </div>
+                            <!-- Representación geométrica orgánica del producto -->
+                            <div class="flex justify-center items-center my-auto">
+                                ${prod.category === 'shampoo'
+                                    ? `<div class="w-16 h-28 rounded-2xl bg-white/60 border-2 border-white shadow-md flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
+                                           <div class="w-6 h-2 bg-obsidian/70 rounded-full mb-2"></div>
+                                           <span class="text-[10px] font-bold tracking-widest text-obsidian/80">250 ML</span>
+                                       </div>`
+                                    : `<div class="w-36 h-20 rounded-2xl bg-white/35 border-2 border-white/60 shadow-inner flex items-center justify-center group-hover:scale-105 transition-transform backdrop-blur-[2px]">
+                                           <span class="font-display italic text-sm ${prod.accentColor} font-semibold">Yeliztli • 100g</span>
+                                       </div>`
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Información -->
+                        <div class="p-6">
+                            <p class="text-xs font-semibold text-terracotta uppercase tracking-wider">${prod.presentation}</p>
+                            <h3 class="font-display text-2xl font-bold text-obsidian mt-1">${prod.name}</h3>
+                            <p class="text-sm text-obsidian/70 mt-2 leading-relaxed">${prod.shortDesc}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-obsidian/5">
+                        <div>
+                            <span class="text-xs text-obsidian/50 block">Rango estimado</span>
+                            <span class="font-bold text-obsidian text-base">${prod.priceRange}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openProductModal('${prod.id}')" class="px-3.5 py-2.5 rounded-full text-xs font-semibold bg-sand hover:bg-sandDark text-obsidian transition-colors">
+                                Ficha
+                            </button>
+                            <button onclick="addToCart('${prod.id}')" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-obsidian hover:bg-terracotta text-white transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // Eventos de filtros de categoría
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-obsidian', 'text-sand');
+                    b.classList.add('text-obsidian/70');
+                });
+                btn.classList.add('bg-obsidian', 'text-sand');
+                btn.classList.remove('text-obsidian/70');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        // 3. Modal de Ficha de Producto (Ingredientes y Beneficios)
+        let currentModalProductId = null;
+
+        function closeProductModal() {
+            productModal.classList.add('hidden');
+            productModal.classList.remove('flex');
+        }
+
+        window.openProductModal = function(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            currentModalProductId = id;
+
+            document.getElementById('modal-tag').textContent = prod.badge;
+            document.getElementById('modal-title').textContent = prod.name;
+            document.getElementById('modal-meta').textContent = prod.presentation;
+            document.getElementById('modal-benefits').textContent = prod.benefits;
+            document.getElementById('modal-price').textContent = prod.priceRange;
+
+            const ingList = document.getElementById('modal-ingredients');
+            ingList.innerHTML = prod.ingredients.map(i => `
+                <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-leaf text-moss text-xs"></i>
+                    <span>${i}</span>
+                </li>
+            `).join('');
+
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+        };
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeProductModal);
+
+        // Cerrar modal al hacer clic fuera del recuadro
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeProductModal();
+        });
+
+        document.getElementById('modal-add-btn').addEventListener('click', () => {
+            if (currentModalProductId) {
+                addToCart(currentModalProductId);
+                closeProductModal();
+            }
+        });
+
+        // 4. Carrito Interactivo con Cálculo en Tiempo Real del 10% de Impacto Social
+        window.addToCart = function(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${prod.name} añadido a tu bolsa`);
+        };
+
+        window.changeQty = function(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+            const totalPrice = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const impactAmount = totalPrice * 0.10;
+
+            cartBadge.textContent = totalItems;
+            cartTotalEl.textContent = `$${totalPrice} MXN`;
+            cartImpactEl.textContent = `$${impactAmount.toFixed(2)} MXN`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-obsidian/50">
+                        <i class="fa-solid fa-bag-shopping text-4xl mb-3 opacity-40"></i>
+                        <p class="font-medium text-obsidian/70">Tu bolsa está vacía</p>
+                        <p class="text-xs mt-1 max-w-xs">Agrega productos de la Línea Botánica para ver cómo tu compra apoya con el 10% a comunidades indígenas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="bg-white rounded-2xl p-4 border border-obsidian/10 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-sm text-obsidian">${item.name}</h4>
+                        <p class="text-xs text-obsidian/60">$${item.price} MXN c/u (aprox.)</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-sand rounded-full p-1">
+                        <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-white hover:bg-obsidian hover:text-white flex items-center justify-center text-xs transition-colors" aria-label="Disminuir cantidad">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-white hover:bg-obsidian hover:text-white flex items-center justify-center text-xs transition-colors" aria-label="Aumentar cantidad">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Abrir / Cerrar Carrito
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+            cartOverlay.classList.remove('hidden');
+        });
+        document.getElementById('close-cart-btn').addEventListener('click', () => {
+            cartOverlay.classList.add('hidden');
+        });
+        cartOverlay.addEventListener('click', (e) => {
+            if (e.target === cartOverlay) cartOverlay.classList.add('hidden');
+        });
+
+        // Cerrar modal o carrito con la tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!productModal.classList.contains('hidden')) closeProductModal();
+                if (!cartOverlay.classList.contains('hidden')) cartOverlay.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast('Agrega al menos un producto primero');
+                return;
+            }
+            const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const donacion = (total * 0.10).toFixed(2);
+            cart = [];
+            updateCartUI();
+            cartOverlay.classList.add('hidden');
+            showToast(`¡Pedido simulado! Aportaste $${donacion} MXN a comunidades.`);
+        });
+
+        // 5. Interacción del Business Model Canvas (9 Bloques) con estado dinámico
+        const canvasCards = document.querySelectorAll('.canvas-card');
+
+        function renderSpotlight(key) {
+            const data = canvasData[key];
+            if (!data) return;
+
+            document.getElementById('spot-category').textContent = data.category;
+            document.getElementById('spot-title').textContent = data.title;
+            document.getElementById('spot-icon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+            document.getElementById('spot-list').innerHTML = data.items.map(text => `
+                <li class="flex items-start gap-2.5 bg-white/5 p-3 rounded-2xl border border-white/5">
+                    <i class="fa-solid fa-check text-mossLight mt-1 text-xs"></i>
+                    <span>${text}</span>
+                </li>
+            `).join('');
+        }
+
+        function setActiveCanvasCard(selectedCard) {
+            canvasCards.forEach(card => {
+                const statusEl = card.querySelector('.canvas-status');
+                card.classList.remove('bg-terracotta/20', 'hover:bg-terracotta/30', 'border-2', 'border-terracotta');
+                card.classList.add('bg-white/5', 'hover:bg-white/10', 'border', 'border-white/10');
+                if (statusEl) {
+                    statusEl.textContent = 'Ver detalle →';
+                    statusEl.classList.remove('text-white');
+                    statusEl.classList.add('text-terracotta');
+                }
+            });
+
+            selectedCard.classList.remove('bg-white/5', 'hover:bg-white/10', 'border', 'border-white/10');
+            selectedCard.classList.add('bg-terracotta/20', 'hover:bg-terracotta/30', 'border-2', 'border-terracotta');
+
+            const activeStatus = selectedCard.querySelector('.canvas-status');
+            if (activeStatus) {
+                activeStatus.textContent = 'Seleccionado ✓';
+                activeStatus.classList.remove('text-terracotta');
+                activeStatus.classList.add('text-white');
+            }
+
+            renderSpotlight(selectedCard.dataset.key);
+        }
+
+        canvasCards.forEach(card => {
+            card.addEventListener('click', () => setActiveCanvasCard(card));
+        });
+
+        // 6. Menú Móvil
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        mobileToggle.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        });
+
+        // Inicialización al cargar
+        renderProducts('all');
+        renderSpotlight('propuesta');
+        updateCartUI();
+    </script>
+</body>
+</html>
+```
